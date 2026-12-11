@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
         - name: mother-service
-          image: dinhhoanghai/mother-service
+          image: dinhhoanghai/mothers-service
           readinessProbe:
             httpGet:
               path: /health
