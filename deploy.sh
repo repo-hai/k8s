@@ -64,4 +64,19 @@ kubectl apply -f system-service.yaml
 kubectl apply -f user-service.yaml
 cd -
 
-kubectl log pod user-service
+
+
+kubectl delete deployments/api-gateway
+kubectl delete deployments/children-service
+kubectl delete deployments/medical-referenced-service
+kubectl delete deployments/mother-service
+kubectl delete deployments/notification-service
+kubectl delete deployments/system-service
+kubectl delete deployments/user-service
+
+kubectl get pod
+kubectl get deployment
+kubectl get service
+
+kubectl describe pod/
+kubectl logs pod/

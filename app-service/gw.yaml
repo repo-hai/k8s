@@ -30,6 +30,49 @@ spec:
       containers:
         - name: api-gateway
           image: dinhhoanghai/api-gateway
+          env: 
+            # Service
+            - name: SERVICE_HTTP_PORT
+              value: '3000'
+            # JWT secret
+            - name: JWT_SECRET
+              value: 'DINH HOANG HAI DINH HOANG HAI DINH HOANG HAI'
+            
+            # User service
+            - name: USER_SERVICE_HOST
+              value: user-service.default.svc.cluster.local
+            - name: USER_SERVICE_PORT
+              value: '6000'
+
+            # Children service
+            - name: CHILDREN_SERVICE_HOST
+              value: children-service.default.svc.cluster.local
+            - name: CHILDREN_SERVICE_PORT
+              value: '6000'
+            
+            # Mother service
+            - name: MOTHER_SERVICE_HOST
+              value: mother-service.default.svc.cluster.local
+            - name: MOTHER_SERVICE_PORT
+              value: '6000'
+
+            # Notification service
+            - name: NOTIFICATION_SERVICE_HOST
+              value: notification-service.default.svc.cluster.local
+            - name: NOTIFICATION_SERVICE_PORT
+              value: '6000'
+
+            # System service
+            - name: SYSTEM_SERVICE_HOST
+              value: system-service.default.svc.cluster.local
+            - name: SYSTEM_SERVICE_PORT
+              value: '6000'
+            
+            # Medical referenced service
+            - name: MEDICAL_REFERENCED_SERVICE_HOST
+              value: medical-referenced-service.default.svc.cluster.local
+            - name: MEDICAL_REFERENCED_SERVICE_PORT
+              value: '6000'
           readinessProbe:
             httpGet:
               path: /health

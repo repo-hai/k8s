@@ -12,7 +12,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: medical-referenced-serivce
+  name: medical-referenced-service
   labels:
     service: medical-referenced-serivce
 spec:
@@ -30,6 +30,28 @@ spec:
       containers:
         - name: medical-referenced-serivce
           image: dinhhoanghai/medical-referenced-serivce
+          env: 
+            # Service
+            - name: SERVICE_HTTP_PORT
+              value: '3000'
+            - name: SERVICE_TCP_PORT
+              value: '9000'
+
+            # Database
+            - name: DATABASE_NAME
+              value: 'postgres'
+            - name: DATABASE_HOST
+              value: 'db-medical-referenced-service.default.svc.cluster.local'
+            - name: DATABASE_PORT
+              value: '5432'
+            - name: DATABASE_USERNAME
+              value: 'postgres'
+            - name: DATABASE_PASSWORD
+              value: 'wms123'
+            - name: DATABASE_RETRY_ATTEMPTS
+              value: '3'
+            - name: DATABASE_SYNCHRONIZE
+              value: 'true'
           readinessProbe:
             httpGet:
               path: /health

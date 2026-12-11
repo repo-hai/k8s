@@ -30,6 +30,34 @@ spec:
       containers:
         - name: notification-service
           image: dinhhoanghai/notification-service
+          env: 
+            # Service
+            - name: SERVICE_HTTP_PORT
+              value: '3000'
+            - name: SERVICE_TCP_PORT
+              value: '9000'
+
+            # Children service
+            - name: RABBIT_MQ_HOST
+              value: rabbitmq.default.svc.cluster.local
+            - name: RABBIT_MQ_PORT
+              value: '5672'
+
+            # Database
+            - name: DATABASE_NAME
+              value: 'postgres'
+            - name: DATABASE_HOST
+              value: 'db-notification-service.default.svc.cluster.local'
+            - name: DATABASE_PORT
+              value: '5432'
+            - name: DATABASE_USERNAME
+              value: 'postgres'
+            - name: DATABASE_PASSWORD
+              value: 'wms123'
+            - name: DATABASE_RETRY_ATTEMPTS
+              value: '3'
+            - name: DATABASE_SYNCHRONIZE
+              value: 'true'
           readinessProbe:
             httpGet:
               path: /health
