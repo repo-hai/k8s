@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
         - name: notification-service
-          image: dinhhoanghai/notifications-service
+          image: dinhhoanghai/notification-service
           readinessProbe:
             httpGet:
               path: /health

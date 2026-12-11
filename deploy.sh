@@ -63,3 +63,5 @@ kubectl apply -f notification-service.yaml
 kubectl apply -f system-service.yaml
 kubectl apply -f user-service.yaml
 cd -
+
+kubectl log pod user-service

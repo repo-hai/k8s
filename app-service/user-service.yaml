@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: dinhhoanghai/users-service
+          image: dinhhoanghai/user-service
           readinessProbe:
             httpGet:
               path: /health
