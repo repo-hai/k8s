@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-rabbitmq
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: sc-rabbitmq
+  resources:
+    requests:
+      storage: 1Gi
