@@ -80,4 +80,6 @@ kubectl get service
 kubectl describe pod/
 kubectl logs pod/
 
-bash k8s/port-forward-api-gateway.sh &
+sudo nohup bash k8s/port-forward-api-gateway.sh > log-port-forward.txt 2>&1 &
+xterm -e k8s/port-forward-api-gateway.sh
+gnome-terminal -- k8s/port-forward-rabbitmq.sh
