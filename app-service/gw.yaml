@@ -8,6 +8,7 @@ spec:
     service: api-gateway
   ports:
     - port: 6000
+      targetPort: 3000
 ---
 apiVersion: apps/v1
 kind: Deployment

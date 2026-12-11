@@ -79,3 +79,5 @@ kubectl get service
 
 kubectl describe pod/
 kubectl logs pod/
+
+bash k8s/port-forward-api-gateway.sh &

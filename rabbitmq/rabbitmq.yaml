@@ -7,7 +7,7 @@ spec:
   selector:
     message-queue: rabbitmq
   ports:
-    - port: 5000
+    - port: 15672
       targetPort: 15672
       
 ---

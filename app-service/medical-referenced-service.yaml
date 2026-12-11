@@ -8,6 +8,7 @@ spec:
     service: medical-referenced-serivce
   ports:
     - port: 6000
+      targetPort: 9000
 ---
 apiVersion: apps/v1
 kind: Deployment
