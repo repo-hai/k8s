@@ -29,6 +29,8 @@ spec:
       labels:
         db: system-service
     spec:
+      securityContext:
+        runAsUser: 1001
       containers:
         - name: db-system-service
           image: postgres:16-alpine

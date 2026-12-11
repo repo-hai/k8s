@@ -29,6 +29,8 @@ spec:
       labels:
         db: mother-service
     spec:
+      securityContext:
+        runAsUser: 1001
       containers:
         - name: db-mother-service
           image: postgres:16-alpine

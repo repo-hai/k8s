@@ -29,6 +29,8 @@ spec:
       labels:
         db: medical-referenced-service
     spec:
+      securityContext:
+        runAsUser: 1001
       containers:
         - name: db-medical-referenced-service
           image: dinhhoanghai/db-medical-referenced-service:latest

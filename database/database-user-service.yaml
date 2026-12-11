@@ -29,6 +29,8 @@ spec:
       labels:
         db: user-service
     spec:
+      securityContext:
+        runAsUser: 1001
       containers:
         - name: db-user-service
           image: dinhhoanghai/db-user-service:latest
