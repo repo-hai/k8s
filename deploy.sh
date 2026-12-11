@@ -53,3 +53,13 @@ kubectl apply -f database-mother-service.yaml
 kubectl apply -f database-notification-service.yaml
 kubectl apply -f database-system-service.yaml
 kubectl apply -f database-user-service.yaml
+cd -
+cd k8s/app-service
+kubectl apply -f gw.yaml
+kubectl apply -f children-service.yaml
+kubectl apply -f medical-referenced-service.yaml
+kubectl apply -f mother-service.yaml
+kubectl apply -f notification-service.yaml
+kubectl apply -f system-service.yaml
+kubectl apply -f user-service.yaml
+cd -
