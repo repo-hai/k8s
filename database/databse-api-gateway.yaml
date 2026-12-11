@@ -29,8 +29,6 @@ spec:
       labels:
         db: api-gateway
     spec:
-      securityContext:
-        runAsUser: 1001
       containers:
         - name: db-api-gateway
           image: postgres:16-alpine

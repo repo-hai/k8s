@@ -29,8 +29,6 @@ spec:
       labels:
         db: notification-service
     spec:
-      securityContext:
-        runAsUser: 1001
       containers:
         - name: db-notification-service
           image: postgres:16-alpine

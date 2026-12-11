@@ -29,8 +29,6 @@ spec:
       labels:
         db: children-service
     spec:
-      securityContext:
-        runAsUser: 1001
       containers:
         - name: db-children-service
           image: postgres:16-alpine
