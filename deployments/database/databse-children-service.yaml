@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-children-service
+spec:
+  type: NodePort
+  selector:
+    db: children-service
+  ports:
+    - port: 5432
+      targetPort: 5432
+
+---
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db-children-service
+spec:
+  # serviceName: postgres-children-service
+  replicas: 1
+  updateStrategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      db: children-service
+  template:
+    metadata:
+      labels:
+        db: children-service
+    spec:
+      containers:
+        - name: db-children-service
+          image: postgres:16-alpine
+          env:
+            - name: PGUSER
+              value: "postgres"
+            - name: POSTGRES_DB
+              value: "postgres"
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              value: "wms123"
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          volumeMounts:
+            - name: db-children-service
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: db-children-service
+          persistentVolumeClaim:
+            claimName: pvc-children-service

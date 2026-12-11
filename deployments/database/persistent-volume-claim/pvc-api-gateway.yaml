@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-api-gateway
+spec:
+  accessModes:
+  - ReadWriteOnce
+  storageClassName: sc-api-gateway
+  resources:
+    requests:
+      storage: 1Gi

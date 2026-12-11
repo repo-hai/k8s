@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-mother-service
+spec:
+  type: NodePort
+  selector:
+    db: mother-service
+  ports:
+    - port: 5432
+      targetPort: 5432
+
+---
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db-mother-service
+spec:
+  # serviceName: postgres-mother-service
+  replicas: 1
+  updateStrategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      db: mother-service
+  template:
+    metadata:
+      labels:
+        db: mother-service
+    spec:
+      containers:
+        - name: db-mother-service
+          image: postgres:16-alpine
+          env:
+            - name: PGUSER
+              value: "postgres"
+            - name: POSTGRES_DB
+              value: "postgres"
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              value: "wms123"
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          volumeMounts:
+            - name: db-mother-service
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: db-mother-service
+          persistentVolumeClaim:
+            claimName: pvc-mother-service

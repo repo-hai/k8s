@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-service
+  labels:
+    service: notification-service
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      service: notification-service
+  template:
+    metadata:
+      labels:
+        service: notification-service
+    spec:
+      containers:
+        - service: notification-service
+          image: dinhhoanghai/notification-service
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe: 
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+          periodSeconds: 5

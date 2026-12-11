@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mother-service
+  labels:
+    service: mother-service
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      service: mother-service
+  template:
+    metadata:
+      labels:
+        service: mother-service
+    spec:
+      containers:
+        - service: mother-service
+          image: dinhhoanghai/mother-service
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe: 
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+          periodSeconds: 5

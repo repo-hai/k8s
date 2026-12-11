@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: system-service
+spec:
+  type: ClusterIP
+  selector:
+    service: system-service
+  ports:
+    - port: 6000

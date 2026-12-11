@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: children-service
+  labels:
+    service: children-service
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      service: children-service
+  template:
+    metadata:
+      labels:
+        service: children-service
+    spec:
+      containers:
+        - service: children-service
+          image: dinhhoanghai/children-service
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe: 
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+          periodSeconds: 5
