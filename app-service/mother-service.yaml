@@ -1,24 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mother-service
+spec:
+  type: ClusterIP
+  selector:
+    service: mother-service
+  ports:
+    - port: 6000
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: user-service
+  name: mother-service
   labels:
-    service: user-service
+    service: mother-service
 spec:
-  replicas: 2
+  replicas: 1
   strategy:
     type: RollingUpdate
   selector:
     matchLabels:
-      service: user-service
+      service: mother-service
   template:
     metadata:
       labels:
-        service: user-service
+        service: mother-service
     spec:
       containers:
-        - service: user-service
-          image: dinhhoanghai/user-service
+        - name: mother-service
+          image: dinhhoanghai/mother-service
           readinessProbe:
             httpGet:
               path: /health

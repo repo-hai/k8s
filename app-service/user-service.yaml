@@ -1,24 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service
+spec:
+  type: LoadBalancer
+  selector:
+    service: user-service
+  ports:
+    - port: 6000
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: medical-referenced-serivce
+  name: user-service
   labels:
-    service: medical-referenced-serivce
+    service: user-service
 spec:
-  replicas: 1
+  replicas: 2
   strategy:
     type: RollingUpdate
   selector:
     matchLabels:
-      service: medical-referenced-serivce
+      service: user-service
   template:
     metadata:
       labels:
-        service: medical-referenced-serivce
+        service: user-service
     spec:
       containers:
-        - service: medical-referenced-serivce
-          image: dinhhoanghai/medical-referenced-serivce
+        - name: user-service
+          image: dinhhoanghai/user-service
           readinessProbe:
             httpGet:
               path: /health

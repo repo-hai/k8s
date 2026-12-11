@@ -1,24 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: children-service
+spec:
+  type: ClusterIP
+  selector:
+    service: children-service
+  ports:
+    - port: 6000
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: notification-service
+  name: children-service
   labels:
-    service: notification-service
+    service: children-service
 spec:
   replicas: 1
   strategy:
     type: RollingUpdate
   selector:
     matchLabels:
-      service: notification-service
+      service: children-service
   template:
     metadata:
       labels:
-        service: notification-service
+        service: children-service
     spec:
       containers:
-        - service: notification-service
-          image: dinhhoanghai/notification-service
+        - name: children-service
+          image: dinhhoanghai/children-service
           readinessProbe:
             httpGet:
               path: /health
