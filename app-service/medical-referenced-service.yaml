@@ -14,22 +14,22 @@ kind: Deployment
 metadata:
   name: medical-referenced-service
   labels:
-    service: medical-referenced-serivce
+    service: medical-referenced-service
 spec:
   replicas: 1
   strategy:
     type: RollingUpdate
   selector:
     matchLabels:
-      service: medical-referenced-serivce
+      service: medical-referenced-service
   template:
     metadata:
       labels:
-        service: medical-referenced-serivce
+        service: medical-referenced-service
     spec:
       containers:
         - name: medical-referenced-serivce
-          image: dinhhoanghai/medical-referenced-serivce
+          image: dinhhoanghai/medical-referenced-service
           env: 
             # Service
             - name: SERVICE_HTTP_PORT

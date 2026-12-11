@@ -65,7 +65,6 @@ kubectl apply -f user-service.yaml
 cd -
 
 
-
 kubectl delete deployments/api-gateway
 kubectl delete deployments/children-service
 kubectl delete deployments/medical-referenced-service
