@@ -18,3 +18,6 @@ kubectl logs svc/
 kubectl get pod
 kubectl describe pod/
 kubectl logs pod/
+
+#  Connect
+timeout $TIMEOUT_SECONDS bash -c "</dev/tcp/${HOST}/${PORT}"
