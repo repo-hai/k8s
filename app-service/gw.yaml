@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: api-gateway
-          image: dinhhoanghai/api-gateway
+          image: dinhhoanghai/api-gateway:v5
           env: 
             # Service
             - name: SERVICE_HTTP_PORT

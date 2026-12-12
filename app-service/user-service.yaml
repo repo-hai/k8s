@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: dinhhoanghai/user-service:v6
+          image: dinhhoanghai/user-service:v9
           env: 
             # Service
             - name: SERVICE_HTTP_PORT
