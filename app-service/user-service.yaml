@@ -3,89 +3,89 @@ kind: Service
 metadata:
   name: user-service
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     service: user-service
   ports:
     - port: 9000
       targetPort: 9000
-# ---
-# apiVersion: apps/v1
-# kind: Deployment
-# metadata:
-#   name: user-service
-#   labels:
-#     service: user-service
-# spec:
-#   replicas: 2
-#   strategy:
-#     type: RollingUpdate
-#   selector:
-#     matchLabels:
-#       service: user-service
-#   template:
-#     metadata:
-#       labels:
-#         service: user-service
-#     spec:
-#       containers:
-#         - name: user-service
-#           image: dinhhoanghai/user-service
-#           env: 
-#             # Service
-#             - name: SERVICE_HTTP_PORT
-#               value: '3000'
-#             - name: SERVICE_TCP_PORT
-#               value: '9000'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+  labels:
+    service: user-service
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      service: user-service
+  template:
+    metadata:
+      labels:
+        service: user-service
+    spec:
+      containers:
+        - name: user-service
+          image: dinhhoanghai/user-service:v6
+          env: 
+            # Service
+            - name: SERVICE_HTTP_PORT
+              value: '3000'
+            - name: SERVICE_TCP_PORT
+              value: '9000'
 
-#             # Children service
-#             - name: RABBIT_MQ_HOST
-#               value: rabbitmq.default.svc.cluster.local
-#             - name: RABBIT_MQ_PORT
-#               value: '5672'
+            # Children service
+            - name: RABBIT_MQ_HOST
+              value: rabbitmq.default.svc.cluster.local
+            - name: RABBIT_MQ_PORT
+              value: '5672'
 
-#             # Database
-#             - name: DATABASE_NAME
-#               value: 'postgres'
-#             - name: DATABASE_HOST
-#               value: 'db-user-service.default.svc.cluster.local'
-#             - name: DATABASE_PORT
-#               value: '5432'
-#             - name: DATABASE_USERNAME
-#               value: 'postgres'
-#             - name: DATABASE_PASSWORD
-#               value: 'wms123'
-#             - name: DATABASE_RETRY_ATTEMPTS
-#               value: '3'
-#             - name: DATABASE_SYNCHRONIZE
-#               value: 'true'
+            # Database
+            - name: DATABASE_NAME
+              value: 'postgres'
+            - name: DATABASE_HOST
+              value: 'db-user-service.default.svc.cluster.local'
+            - name: DATABASE_PORT
+              value: '5432'
+            - name: DATABASE_USERNAME
+              value: 'postgres'
+            - name: DATABASE_PASSWORD
+              value: 'wms123'
+            - name: DATABASE_RETRY_ATTEMPTS
+              value: '3'
+            - name: DATABASE_SYNCHRONIZE
+              value: 'true'
 
-#             # Cloundinary
-#             - name: CLOUDINARY_NAME
-#               value: eeszxshj
-#             - name: CLOUDINARY_API_KEY
-#               value: '421674315242126'
-#             - name: CLOUDINARY_API_SECRET
-#               value: pBSDPB-anGH1lwdRq-9F02JkNyA
+            # Cloundinary
+            - name: CLOUDINARY_NAME
+              value: eeszxshj
+            - name: CLOUDINARY_API_KEY
+              value: '421674315242126'
+            - name: CLOUDINARY_API_SECRET
+              value: pBSDPB-anGH1lwdRq-9F02JkNyA
 
-#             # SMTP
-#             - name: SMTP_URL
-#               value: 'smtp.gmail.com'
-#             - name: SMTP_PORT
-#               value: '465'
-#             - name: SMTP_USER
-#               value: 'ungdung.mevabe@gmail.com'
-#             - name: SMTP_APP_PASS
-#               value: 'dlrg lhsf pqho jyls'
-#           readinessProbe:
-#             httpGet:
-#               path: /health
-#               port: 3000
-#             initialDelaySeconds: 15
-#             periodSeconds: 5
-#           livenessProbe: 
-#             httpGet:
-#               path: /health
-#               port: 3000
-#             initialDelaySeconds: 15
-#             periodSeconds: 5
+            # SMTP
+            - name: SMTP_URL
+              value: 'smtp.gmail.com'
+            - name: SMTP_PORT
+              value: '465'
+            - name: SMTP_USER
+              value: 'ungdung.mevabe@gmail.com'
+            - name: SMTP_APP_PASS
+              value: 'dlrg lhsf pqho jyls'
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe: 
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 5
