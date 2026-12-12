@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: api-gateway
 spec:
-  type: LoadBalancer
+  type: NodePort
   selector:
     service: api-gateway
   ports:
@@ -17,7 +17,7 @@ metadata:
   labels:
     service: api-gateway
 spec:
-  replicas: 2
+  replicas: 1
   strategy:
     type: RollingUpdate
   selector:
