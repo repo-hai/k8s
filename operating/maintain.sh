@@ -1,3 +1,6 @@
+apt-get install -y iputils-ping
+apt-get install telnet
+
 # Node
 
 # PV
