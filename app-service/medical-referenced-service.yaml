@@ -33,6 +33,8 @@ spec:
           image: dinhhoanghai/medical-referenced-service
           env: 
             # Service
+            - name: SERVICE_HOST
+              value: 0.0.0.0
             - name: SERVICE_HTTP_PORT
               value: '3000'
             - name: SERVICE_TCP_PORT
