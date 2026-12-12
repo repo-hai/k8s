@@ -1,0 +1,20 @@
+# Node
+
+# PV
+
+# PVC
+
+# Deployment
+kubectl get deploy
+kubectl describe deploy/
+kubectl logs deploy/
+
+# Service
+kubectl get svc
+kubectl describe svc/
+kubectl logs svc/
+
+# Pod
+kubectl get pod
+kubectl describe pod/
+kubectl logs pod/

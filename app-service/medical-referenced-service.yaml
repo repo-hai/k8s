@@ -29,7 +29,7 @@ spec:
         service: medical-referenced-service
     spec:
       containers:
-        - name: medical-referenced-serivce
+        - name: medical-referenced-service
           image: dinhhoanghai/medical-referenced-service
           env: 
             # Service

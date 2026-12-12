@@ -64,7 +64,6 @@ kubectl apply -f system-service.yaml
 kubectl apply -f user-service.yaml
 cd -
 
-
 kubectl delete deployments/api-gateway
 kubectl delete deployments/children-service
 kubectl delete deployments/medical-referenced-service
@@ -73,13 +72,8 @@ kubectl delete deployments/notification-service
 kubectl delete deployments/system-service
 kubectl delete deployments/user-service
 
-kubectl get pod
-kubectl get deployment
-kubectl get service
-
-kubectl describe pod/
-kubectl logs pod/
-
-sudo nohup bash k8s/port-forward-api-gateway.sh > log-port-forward.txt 2>&1 &
-xterm -e k8s/port-forward-api-gateway.sh
-gnome-terminal -- k8s/port-forward-rabbitmq.sh
+# Run in background, keep process running when end ssh session
+chmod +x k8s/port-forward/port-forward-api-gateway.sh
+nohup k8/port-forwards/port-forward-api-gateway.sh &
+chmod +x k8s/port-forward/port-forward-rabbitmq.sh
+nohup k8s/port-forward/port-forward-rabbitmq.sh &
