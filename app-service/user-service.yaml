@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: dinhhoanghai/user-service:v10
+          image: dinhhoanghai/user-service:v12
           env: 
             # Service
             - name: SERVICE_HOST
