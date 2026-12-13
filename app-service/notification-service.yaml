@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: notification-service
 spec:
-  type: ClusterIP
+  type: LoadBalancer 
   selector:
     service: notification-service
   ports:

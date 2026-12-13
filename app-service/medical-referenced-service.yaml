@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: medical-referenced-service
 spec:
-  type: ClusterIP
+  type: LoadBalancer
   selector:
     service: medical-referenced-service
   ports:
