@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
         - name: children-service
-          image: dinhhoanghai/children-service
+          image: dinhhoanghai/children-service:v9
           env: 
             # Service
             - name: SERVICE_HOST

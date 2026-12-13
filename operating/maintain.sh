@@ -1,5 +1,7 @@
 apt-get install -y iputils-ping
 apt-get install telnet
+apt-get update
+netstat -an
 
 # Node
 
