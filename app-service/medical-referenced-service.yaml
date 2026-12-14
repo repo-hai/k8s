@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: medical-referenced-service
-          image: dinhhoanghai/medical-referenced-service:v7
+          image: dinhhoanghai/medical-referenced-service:v9
           env: 
             # Service
             - name: SERVICE_HOST
