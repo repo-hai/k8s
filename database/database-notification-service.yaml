@@ -17,7 +17,7 @@ kind: StatefulSet
 metadata:
   name: db-notification-service
 spec:
-  # serviceName: postgres-notification-service
+  serviceName: db-notification-service
   replicas: 1
   updateStrategy:
     type: RollingUpdate

@@ -17,7 +17,7 @@ kind: StatefulSet
 metadata:
   name: db-medical-referenced-service
 spec:
-  # serviceName: postgres-medical-referenced-service
+  serviceName: db-medical-referenced-service
   replicas: 1
   updateStrategy:
     type: RollingUpdate

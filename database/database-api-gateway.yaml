@@ -17,7 +17,7 @@ kind: StatefulSet
 metadata:
   name: db-api-gateway
 spec:
-  # serviceName: postgres-api-gateway
+  serviceName: db-api-gateway
   replicas: 1
   updateStrategy:
     type: RollingUpdate

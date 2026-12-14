@@ -17,7 +17,7 @@ kind: StatefulSet
 metadata:
   name: db-mother-service
 spec:
-  # serviceName: postgres-mother-service
+  serviceName: db-mother-service
   replicas: 1
   updateStrategy:
     type: RollingUpdate
