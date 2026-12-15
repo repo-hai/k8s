@@ -74,6 +74,6 @@ kubectl delete deployments/user-service
 
 # Run in background, keep process running when end ssh session
 chmod +x k8s/port-forward/port-forward-api-gateway.sh
-nohup k8/port-forwards/port-forward-api-gateway.sh &
+nohup k8s/port-forward/port-forward-api-gateway.sh &
 chmod +x k8s/port-forward/port-forward-rabbitmq.sh
 nohup k8s/port-forward/port-forward-rabbitmq.sh &

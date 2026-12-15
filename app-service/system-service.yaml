@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: system-service
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     service: system-service
   ports:
