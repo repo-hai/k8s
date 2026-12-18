@@ -39,6 +39,12 @@ spec:
               value: '3000'
             - name: SERVICE_TCP_PORT
               value: '9000'
+            - name: GEMINI_API_KEY
+              value: AQ.Ab8RN6J_AURtUk4ybH6T6mpzKT1-5i1IshLwmXMmIL-hhre6xw
+            - name: MONGODB_URI
+              value: mongodb+srv://nbngoc0204_db_user:Dgjyg2YHRdUd2POQ@nhamebe.tpucswf.mongodb.net/
+            - name: MONGODB_DB
+              value: nhamebe
 
             # Database
             - name: DATABASE_NAME
